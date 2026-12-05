@@ -110,17 +110,19 @@ function DeveloperMode() {
         <div className={styles.containerColors}>
           <div className={styles.colorsRow}>
             <div className={styles.colorInput}>
-              <input
-                type="color"
-                value={bgColor}
-                onChange={(e) => {
-                  setBgColor(e.target.value)
-                }}
-                name={'color1'}
-                id={'color1'}
-                className={styles.colorPicker}
-              ></input>
-              <label className={styles.colorPickerLabel} for={'color1'}>
+              <div className={styles.colorSwatch} style={{ backgroundColor: bgColor }}>
+                <input
+                  type="color"
+                  value={bgColor}
+                  onChange={(e) => {
+                    setBgColor(e.target.value)
+                  }}
+                  name={'color1'}
+                  id={'color1'}
+                  className={styles.colorPicker}
+                ></input>
+              </div>
+              <label className={styles.colorPickerLabel} htmlFor={'color1'}>
                 Фон:<br></br> меняется цвет основного фона сайта.
               </label>
             </div>
@@ -128,6 +130,7 @@ function DeveloperMode() {
               {/* hex text */}
               <input
                 className={styles.textInput}
+                readOnly
                 value={bgColor}
                 name={'bgInputColor1'}
                 id={'bgInputColor1'}
@@ -140,6 +143,7 @@ function DeveloperMode() {
               {/* rgb text */}
               <input
                 className={styles.textInput}
+                readOnly
                 value={HEXtoRGB(bgColor)}
                 name={'bgInputColor2'}
                 id={'bgInputColor2'}
@@ -151,6 +155,7 @@ function DeveloperMode() {
               {/* hsl text */}
               <input
                 className={styles.textInput}
+                readOnly
                 value={HEXtoHSL(bgColor)}
                 name={'bgInputColor3'}
                 id={'bgInputColor3'}
@@ -163,17 +168,19 @@ function DeveloperMode() {
           </div>
           <div className={styles.colorsRow}>
             <div className={styles.colorInput}>
-              <input
-                type="color"
-                value={textColor}
-                onChange={(e) => {
-                  setTextColor(e.target.value)
-                }}
-                name={'color2'}
-                id={'color2'}
-                className={styles.colorPicker}
-              ></input>
-              <label className={styles.colorPickerLabel} for={'color2'}>
+              <div className={styles.colorSwatch} style={{ backgroundColor: textColor }}>
+                <input
+                  type="color"
+                  value={textColor}
+                  onChange={(e) => {
+                    setTextColor(e.target.value)
+                  }}
+                  name={'color2'}
+                  id={'color2'}
+                  className={styles.colorPicker}
+                ></input>
+              </div>
+              <label className={styles.colorPickerLabel} htmlFor={'color2'}>
                 Текст:<br></br> меняется цвет всего текста на сайте, кроме кнопок
               </label>
             </div>
@@ -181,6 +188,7 @@ function DeveloperMode() {
               {/* hex text */}
               <input
                 className={styles.textInput}
+                readOnly
                 value={textColor}
                 name={'textInputColor1'}
                 id={'textInputColor1'}
@@ -192,6 +200,7 @@ function DeveloperMode() {
               {/* rgb text */}
               <input
                 className={styles.textInput}
+                readOnly
                 value={HEXtoRGB(textColor)}
                 name={'textInputColor2'}
                 id={'textInputColor2'}
@@ -203,6 +212,7 @@ function DeveloperMode() {
               {/* hsl text */}
               <input
                 className={styles.textInput}
+                readOnly
                 value={HEXtoHSL(textColor)}
                 name={'textInputColor3'}
                 id={'textInputColor3'}
@@ -215,17 +225,19 @@ function DeveloperMode() {
           </div>
           <div className={styles.colorsRow}>
             <div className={styles.colorInput}>
-              <input
-                type="color"
-                value={accentColor}
-                onChange={(e) => {
-                  setAccentColor(e.target.value)
-                }}
-                name={'color3'}
-                id={'color3'}
-                className={styles.colorPicker}
-              ></input>
-              <label className={styles.colorPickerLabel} for={'color3'}>
+              <div className={styles.colorSwatch} style={{ backgroundColor: accentColor }}>
+                <input
+                  type="color"
+                  value={accentColor}
+                  onChange={(e) => {
+                    setAccentColor(e.target.value)
+                  }}
+                  name={'color3'}
+                  id={'color3'}
+                  className={styles.colorPicker}
+                ></input>
+              </div>
+              <label className={styles.colorPickerLabel} htmlFor={'color3'}>
                 Акцент:<br></br> меняется цвет кнопок, рамок и иконок
               </label>
             </div>
@@ -233,6 +245,7 @@ function DeveloperMode() {
               {/* hex text */}
               <input
                 className={styles.textInput}
+                readOnly
                 value={accentColor}
                 name={'accentInputColor1'}
                 id={'accentInputColor1'}
@@ -244,6 +257,7 @@ function DeveloperMode() {
               {/* rgb text */}
               <input
                 className={styles.textInput}
+                readOnly
                 value={HEXtoRGB(accentColor)}
                 name={'accentInputColor2'}
                 id={'accentInputColor2'}
@@ -255,6 +269,7 @@ function DeveloperMode() {
               {/* hsl text */}
               <input
                 className={styles.textInput}
+                readOnly
                 value={HEXtoHSL(accentColor)}
                 name={'accentInputColor3'}
                 id={'accentInputColor3'}
@@ -267,17 +282,19 @@ function DeveloperMode() {
           </div>
           <div className={styles.colorsRow}>
             <div className={styles.colorInput}>
-              <input
-                type="color"
-                value={panelColor}
-                onChange={(e) => {
-                  setPanelColor(e.target.value)
-                }}
-                name={'color4'}
-                id={'color4'}
-                className={styles.colorPicker}
-              ></input>
-              <label className={styles.colorPickerLabel} for={'color4'}>
+              <div className={styles.colorSwatch} style={{ backgroundColor: panelColor }}>
+                <input
+                  type="color"
+                  value={panelColor}
+                  onChange={(e) => {
+                    setPanelColor(e.target.value)
+                  }}
+                  name={'color4'}
+                  id={'color4'}
+                  className={styles.colorPicker}
+                ></input>
+              </div>
+              <label className={styles.colorPickerLabel} htmlFor={'color4'}>
                 Фон секций: <br></br> просто фон секций
               </label>
             </div>
@@ -285,6 +302,7 @@ function DeveloperMode() {
               {/* hex text */}
               <input
                 className={styles.textInput}
+                readOnly
                 value={panelColor}
                 name={'panelInputColor1'}
                 id={'panelInputColor1'}
@@ -296,6 +314,7 @@ function DeveloperMode() {
               {/* rgb text */}
               <input
                 className={styles.textInput}
+                readOnly
                 value={HEXtoRGB(panelColor)}
                 name={'panelInputColor2'}
                 id={'panelInputColor2'}
@@ -307,6 +326,7 @@ function DeveloperMode() {
               {/* hsl text */}
               <input
                 className={styles.textInput}
+                readOnly
                 value={HEXtoHSL(panelColor)}
                 name={'panelInputColor3'}
                 id={'panelInputColor3'}

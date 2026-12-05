@@ -4,7 +4,7 @@
   width: 100%;
   padding: var(--space-3);
   background-color: var(--panel-clr);
-  color: #fff;
+  color: var(--txt-clr);
 }
 
 .headerContent {
@@ -79,7 +79,7 @@
 
 .headerSubTitle {
   font-size: var(--text-xs);
-  color: rgba(255, 255, 255, 0.8);
+  color: color-mix(in srgb, var(--txt-clr) 80%, transparent);
 }
 
 .boxlink {
@@ -100,7 +100,7 @@
 }
 
 .link:hover {
-  color: #f0c05a;
+  color: var(--accent-clr);
   filter: drop-shadow(var(--shadow-glow));
   transition:
     color 0s,
