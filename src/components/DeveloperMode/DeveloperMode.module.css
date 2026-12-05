@@ -1,11 +1,11 @@
 .main {
   display: flex;
-  margin: 0 auto;
+  flex-direction: column;
   align-items: center;
+  margin: 0 auto;
   width: 100%;
   max-width: var(--container-max);
   gap: var(--space-4);
-  justify-content: space-around;
   background-color: var(--panel-clr-main);
   border-radius: var(--radius-sm);
 }
@@ -15,6 +15,7 @@
   flex-direction: column;
   gap: var(--space-2);
   padding: var(--space-4);
+  max-width: var(--article-max);
 
   & input {
     padding: var(--space-4);
@@ -47,6 +48,12 @@
     outline-color: var(--accent-clr);
     outline-offset: 4px;
   }
+}
+
+.infoSide {
+  width: 100%;
+  display: flex;
+  flex-direction: row-reverse;
 }
 
 .containerColors {
@@ -106,11 +113,73 @@
     transform 0s;
 }
 
-.copyIcon:focus {
-}
-
 .textInputs {
   display: flex;
   gap: var(--space-2);
   flex-wrap: wrap;
+}
+
+.infoButton {
+  padding: var(--space-2);
+  font-size: var(--text-md);
+  font-weight: 700;
+  border-radius: var(--radius-sm);
+  color: var(--txt-clr);
+  text-align: center;
+  background: none;
+  border: none;
+  display: flex;
+  gap: var(--space-2);
+  align-items: center;
+
+  & span {
+    opacity: 0.6;
+  }
+}
+
+.modalMain {
+  position: absolute;
+  inset: 0;
+  width: 100dvw;
+  height: 100dvh;
+  background-color: rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(4px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.modalContainer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  padding: var(--space-4);
+  max-width: var(--article-max);
+
+  background-color: var(--panel-clr-main);
+  border-radius: var(--radius-sm);
+  border: var(--border-thin) solid var(--accent-clr);
+}
+
+.modalClose {
+  padding: var(--space-2);
+  font-size: var(--text-md);
+  font-weight: 700;
+  border-radius: var(--radius-sm);
+  color: var(--bg-clr);
+  text-align: center;
+  background-color: var(--accent-clr);
+  width: fit-content;
+  border: none;
+}
+
+.modalTitle {
+  color: var(--accent-clr);
+}
+
+.infoIcon {
+  color: var(--accent-clr);
 }

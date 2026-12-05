@@ -1,11 +1,18 @@
 import styles from './DeveloperMode.module.css'
 import { useEffect, useState, useRef } from 'react'
+import { FaInfoCircle } from 'react-icons/fa'
 
 function DeveloperMode() {
   const [bgColor, setBgColor] = useState('#151c28')
   const [textColor, setTextColor] = useState('#eef1f6')
   const [accentColor, setAccentColor] = useState('#f0c15c')
   const [panelColor, setPanelColor] = useState('#0d121e')
+  const [modalOpened, setModalOpened] = useState(false)
+
+  const toggleModal = () => {
+    console.log('TEST')
+    setModalOpened(!modalOpened)
+  }
 
   const inputRef = useRef(null)
 
@@ -88,6 +95,14 @@ function DeveloperMode() {
 
   return (
     <main className={styles.main}>
+      <section className={styles.side + ' ' + styles.infoSide}>
+        <div className={styles.buttonContainer}>
+          <button className={styles.infoButton} onClick={toggleModal}>
+            <span>Мин.инфа</span>
+            <FaInfoCircle className={styles.infoIcon} />
+          </button>
+        </div>
+      </section>
       <section className={styles.side}>
         {
           // выбор цвета темы
@@ -304,19 +319,32 @@ function DeveloperMode() {
           </div>
         </div>
       </section>
-      <section className={styles.side + ' ' + styles.elementsContainer}>
-        {
-          // список элементов которые красятся для наглядности
-        }
-        <ul className={styles.elementsList}>
-          <li className={styles.element}>
-            <h1>Привет</h1>
-          </li>
-          <li className={styles.element}>
-            <p>Проверка темы</p>
-          </li>
-        </ul>
-      </section>
+
+      {modalOpened && <DMmodalWindow closeModal={toggleModal} />}
+    </main>
+  )
+}
+
+function DMmodalWindow({ closeModal }) {
+  useEffect(() => {
+    document.body.style.overflow = 'hidden'
+    return () => {
+      document.body.style.overflow = ''
+    }
+  })
+
+  return (
+    <main className={styles.modalMain}>
+      <div className={styles.modalContainer}>
+        <h2 className={styles.modalTitle}>text text</h2>
+        <p className={styles.modalText}>
+          text text text text text text text text text text text text text text text text text text
+          text text text
+        </p>
+        <button className={styles.modalClose} onClick={closeModal}>
+          Понятно
+        </button>
+      </div>
     </main>
   )
 }
